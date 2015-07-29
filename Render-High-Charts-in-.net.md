@@ -1,5 +1,6 @@
-Welcome to the RenderHighCharts!
+Render High Charts in .net
 
+Download package here: https://www.nuget.org/packages/RenderHighCharts.Render/
 
 Example usage:
 ```c#
