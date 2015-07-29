@@ -1,4 +1,6 @@
 Welcome to the RenderHighCharts!
+
+
 Example usage:
 ```c#
     public ActionResult Index()
