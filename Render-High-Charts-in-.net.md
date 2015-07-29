@@ -1,8 +1,6 @@
-Render High Charts in .net
+**Download package here:** https://www.nuget.org/packages/RenderHighCharts.Render/
 
-Download package here: https://www.nuget.org/packages/RenderHighCharts.Render/
-
-Example usage:
+## Example usage:
 ```c#
     public ActionResult Index()
         {
