@@ -4,8 +4,8 @@
 ```c#
     public ActionResult Index()
         {
-            HighChartsRequestService service = new HighChartsRequestService();
-            var bytes = service.RequestGraph("image/png", chart: new HighCharts( "Hello World")
+        HighChartsRequestService serivce = new HighChartsRequestService();
+            var bytes = serivce.RequestGraph("image/png", chart: new HighCharts( "User Engagement")
 
             {
         
@@ -16,36 +16,48 @@
                    
                     yAxis = new HighChartsYAxis()
                     {
-                        title = new HighChartsTitle() { text = "test title" }
+                        title = new HighChartsTitle() { text = "Number of Occurences" }
                     },
                     xAxis = new HighChartsXAxis()
                     {
-                        categories = new List<string> { "Logins", "Applause" }
+                        categories = new List<string> { "Week of 7/24/2015", "Week of 7/31/2015", "Week of 8/04/2015" }
 
                     },
                     series = new List<HighChartsSeries>{ new HighChartsSeries()
                   {
-                      name="Last Week",
-                      type = "column",
-                      data = new List<double> {29.9,5 },
-                      color="#364852"
+                      name="Applause",
+                      type = HighChartType.Spline,
+                      data = new List<double> {44.9,33 ,3},
+                      color="#CCCCCC"
                   },
 
                     new HighChartsSeries()
                   {
-                        name = "This Week",
-                      type = "column",
-                      data = new List<double> {2.9,52 },
+                        name = "Comments",
+                      type =HighChartType.Spline,
+                      data = new List<double> {2.9,52,10 },
                       color="#748c9c"
-                  }}
+                  }
+                    ,
+
+                    new HighChartsSeries()
+                  {
+                        name = "Logins",
+                      type =HighChartType.Spline,
+                      data = new List<double> {27,4,22 },
+                      color="#748c9c"
+                  }
+                    }
+
 
                 },
-                type = "image/png",
-                constr = "Chart"
-                
+                type = "image/png"
+            
      
             });
 
             return File(bytes, "image.png");
         }
 ```
+
+![High Charts Sample](http://res.cloudinary.com/terryberry/image/upload/v1438709796/highchartssample.png)
