@@ -2,61 +2,74 @@
 ![High Charts Sample](http://res.cloudinary.com/terryberry/image/upload/v1438709796/highchartssample.png)
 ## Example usage:
 ```c#
-    public ActionResult Index()
+   public ActionResult Index()
         {
-        HighChartsRequestService serivce = new HighChartsRequestService();
-            var bytes = serivce.RequestGraph("image/png", chart: new HighCharts( "User Engagement")
+            HighChartsRequestService service = new HighChartsRequestService();
+            var highChartsData = GetUserEngagementHighChartsData();
+            var bytes = service.RequestGraph("image/png", highChartsData);
 
+            return File(bytes, "image.png");
+        }
+
+        private static HighCharts GetUserEngagementHighChartsData()
+        {
+            var lightColor = "#748c9c";
+            var grayColor = "#CCCCCC";
+
+            return new HighCharts("User Engagement")
             {
-        
+
                 async = false,
                 content = "options",
-                options = new HighChartsOptions()
+                options = new HighChartsOptions(HighChartType.Spline)
                 {
-                   
+                  
                     yAxis = new HighChartsYAxis()
                     {
-                        title = new HighChartsTitle() { text = "Number of Occurences" }
+                        title = new HighChartsTitle() { text = "Number of Occurences" },gridLineColor = grayColor,
+                        labels = new HighChartsAxisLabels()
+                        {
+                            style = new HighChartsStyle() { color = lightColor, fontWeight = "normal"}
+                        }
+
                     },
                     xAxis = new HighChartsXAxis()
                     {
-                        categories = new List<string> { "Week of 7/24/2015", "Week of 7/31/2015", "Week of 8/04/2015" }
+                        categories = new List<string> { "Week of 7/24/2015", "Week of 7/31/2015", "Week of 8/04/2015" },
+                        labels = new HighChartsAxisLabels()
+                        {
+                            style = new HighChartsStyle() { color = lightColor, fontWeight = "normal" }
+                        }
 
                     },
                     series = new List<HighChartsSeries>{ new HighChartsSeries()
-                  {
-                      name="Applause",
-                      type = HighChartType.Spline,
-                      data = new List<double> {44.9,33 ,3},
-                      color="#CCCCCC"
-                  },
+                    {
+                        name="Applause",
+                        data = new List<double> {44.9,33 ,3},
+                        color=grayColor
+                    },
 
-                    new HighChartsSeries()
-                  {
-                        name = "Comments",
-                      type =HighChartType.Spline,
-                      data = new List<double> {2.9,52,10 },
-                      color="#748c9c"
-                  }
-                    ,
+                        new HighChartsSeries()
+                        {
+                            name = "Comments",
+                            data = new List<double> {2.9,52,10 },
+                            color=lightColor
+                        }
+                        ,
 
-                    new HighChartsSeries()
-                  {
-                        name = "Logins",
-                      type =HighChartType.Spline,
-                      data = new List<double> {27,4,22 },
-                      color="#748c9c"
-                  }
+                        new HighChartsSeries()
+                        {
+                            name = "Logins",
+                            data = new List<double> {27,4,22 },
+                            color=lightColor
+                        }
                     }
 
-
                 },
-                type = "image/png"
-            
-     
-            });
+                type = HighChartsExportFormat.png
+               
 
-            return File(bytes, "image.png");
+            };
         }
 ```
 
