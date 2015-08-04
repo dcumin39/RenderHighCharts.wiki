@@ -1,5 +1,5 @@
 **Download package here:** https://www.nuget.org/packages/RenderHighCharts.Render/
-
+![High Charts Sample](http://res.cloudinary.com/terryberry/image/upload/v1438709796/highchartssample.png)
 ## Example usage:
 ```c#
     public ActionResult Index()
@@ -60,4 +60,4 @@
         }
 ```
 
-![High Charts Sample](http://res.cloudinary.com/terryberry/image/upload/v1438709796/highchartssample.png)
+
