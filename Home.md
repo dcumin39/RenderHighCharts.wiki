@@ -1,4 +1,15 @@
 **Download package here:** https://www.nuget.org/packages/RenderHighCharts.Render/
+
+### Render Highcharts as easily as:
+```c#
+       var highChartsData = GetUserEngagementHighChartsData();
+
+        using (HighChartsRenderServer server= new HighChartsRenderServer())
+        {
+            var response = server.ProcessHighChartsRequest(highChartsData);
+            return File(response, "image.png");
+        }
+```
 ![High Charts Sample](http://res.cloudinary.com/terryberry/image/upload/v1438709796/highchartssample.png)
 ## Example usage Self Contained Rendering:
 ```c#
