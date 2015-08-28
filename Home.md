@@ -1,6 +1,6 @@
 **Download package here:** https://www.nuget.org/packages/RenderHighCharts.Render/
 
-package includes phantomjs.exe and can take a few minutes to download the first time.  
+_Package includes phantomjs.exe and can take a few minutes to download the first time.  _
 
 ### Render Highcharts as easily as:
 ```c#
