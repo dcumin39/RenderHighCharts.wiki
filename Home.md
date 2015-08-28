@@ -13,7 +13,7 @@ _Package includes phantomjs.exe and can take a few minutes to download the first
         }
 ```
 ![High Charts Sample](http://res.cloudinary.com/terryberry/image/upload/v1438709796/highchartssample.png)
-## Example usage Self Contained Rendering:
+## Example usage without export.higcharts.com service:
 ```c#
    public ActionResult Index()
         {
